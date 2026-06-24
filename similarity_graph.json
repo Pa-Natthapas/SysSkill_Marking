@@ -1,0 +1,69 @@
+{
+  "threshold": 0.7,
+  "adjacency": {
+    "3complexity": {},
+    "AdarshRaj2732": {},
+    "Clem-Gan": {},
+    "CopyFrank": {},
+    "Kaito909": {},
+    "Leo000-n": {
+      "rywin221": 0.7142857142857143,
+      "meow098441": 0.7021276595744681
+    },
+    "Lunatickris": {},
+    "SChansuk": {
+      "pannxithsGIT": 0.8505747126436781,
+      "meow098441": 0.7582417582417582
+    },
+    "SarKMUIC": {},
+    "ShriramSriniv": {
+      "Srisupha29": 0.7623762376237624
+    },
+    "Srisupha29": {
+      "ShriramSriniv": 0.7623762376237624
+    },
+    "WKittikamet": {},
+    "ayu5peecaptain": {},
+    "bimolbhas-dar": {},
+    "chenxuansu1-crypto": {},
+    "kevin-ctrl-b": {},
+    "kuncanjiang": {},
+    "meow098441": {
+      "pannxithsGIT": 0.7692307692307693,
+      "SChansuk": 0.7582417582417582,
+      "rywin221": 0.7528089887640449,
+      "vin-l": 0.7058823529411765,
+      "Leo000-n": 0.7021276595744681
+    },
+    "pannxithsGIT": {
+      "SChansuk": 0.8505747126436781,
+      "meow098441": 0.7692307692307693
+    },
+    "patrik-hol": {},
+    "raph-vin": {},
+    "rywin221": {
+      "meow098441": 0.7528089887640449,
+      "Leo000-n": 0.7142857142857143
+    },
+    "s1rpt": {},
+    "saarthakrajpandey": {},
+    "vin-l": {
+      "meow098441": 0.7058823529411765
+    },
+    "yuhengli-keks": {}
+  },
+  "clusters": [
+    [
+      "Leo000-n",
+      "SChansuk",
+      "meow098441",
+      "pannxithsGIT",
+      "rywin221",
+      "vin-l"
+    ],
+    [
+      "ShriramSriniv",
+      "Srisupha29"
+    ]
+  ]
+}

@@ -1,0 +1,687 @@
+<h2 class="sr-only">Reference table of every distinct command used in the health check bash script, with description, key flags, line numbers, and sample output.</h2>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); padding: 1.5rem 1rem; }
+
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.cmd-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.cmd-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+
+.cmd-name {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  flex: 1;
+}
+
+.line-badge {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--color-background-secondary);
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+
+.cmd-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.cmd-cell {
+  padding: 10px 16px;
+  border-right: 0.5px solid var(--color-border-tertiary);
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+
+.cmd-cell:nth-child(even) { border-right: none; }
+.cmd-cell:nth-last-child(-n+2) { border-bottom: none; }
+
+.cell-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.cell-value {
+  font-size: 12px;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+.cell-value code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--color-background-secondary);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--color-text-secondary);
+}
+
+.flag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--color-background-info);
+  color: var(--color-text-info);
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin: 1px 2px 1px 0;
+}
+
+.sample {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  background: var(--color-background-secondary);
+  padding: 6px 10px;
+  border-radius: var(--border-radius-md);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+</style>
+
+<div class="section-label">Command reference — health_check.sh</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">echo</div>
+    <div class="line-badge">Lines 5, 7, 12, 27, 47…</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Prints text to the terminal. Used throughout the script to display labels, section headers, and status messages</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">-e</span> enable escape sequences like \n <span class="flag">-n</span> no trailing newline (keeps output on same line)</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">=== System Information ===
+Hostname:	 MacBook-Air</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Section headers, labels, and status messages throughout the script</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">hostname</div>
+    <div class="line-badge">Line 7</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Prints the name of the current machine on the network</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value">None used in script</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">MacBook-Air.local</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Displaying the machine hostname in System Information section</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">sw_vers</div>
+    <div class="line-badge">Line 9</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Mac-specific command that prints the OS version information including product name and version number</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value">None used — output piped to <code>cut</code> and <code>sed</code></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">macOS
+14.5</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Getting OS name and version for System Information section</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">cut</div>
+    <div class="line-badge">Lines 9, 22, 24, 33, 41</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Extracts specific fields or characters from each line of input using a delimiter</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">-d</span> set delimiter (e.g. <code>:</code> or <code>,</code>) <span class="flag">-f</span> select field number</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">root
+daemon
+nobody
+_spotlight</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Extracting usernames from /etc/passwd, parsing uptime output, and getting OS version fields</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">sed</div>
+    <div class="line-badge">Lines 9, 33, 34, 88, 89, 90</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Stream editor — finds and replaces text patterns, or deletes lines matching a pattern</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">s/old/new/g</span> substitute <span class="flag">/pattern/d</span> delete matching lines</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">1.23/4.56/7.89</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Stripping whitespace, replacing spaces with slashes in load average, removing devfs lines from disk output</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">head</div>
+    <div class="line-badge">Lines 9, 41, 52, 83, 89, 90</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Displays the first N lines of a file or input stream</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">-n</span> specify number of lines to show</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">  PID  %CPU COMMAND
+  123  45.2 Chrome
+  456  12.1 Spotify</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Getting top 5 CPU/memory processes and extracting first line of load average</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">paste</div>
+    <div class="line-badge">Lines 10, 26</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Merges lines from files or stdin. In serial mode, joins all lines into one single line with a delimiter</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">-s</span> serial mode (merge all lines into one) <span class="flag">-d</span> set delimiter between merged lines</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">macOS 14.5
+root, daemon, nobody, _spotlight</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Joining OS name and version on one line, and listing all usernames comma-separated</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">uname</div>
+    <div class="line-badge">Lines 12, 14</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Prints system information about the kernel and hardware architecture</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">-r</span> kernel release version <span class="flag">-m</span> machine hardware architecture</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">23.4.0
+arm64</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Displaying kernel version and CPU architecture in System Information section</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">uptime</div>
+    <div class="line-badge">Lines 16, 33</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Shows how long the system has been running, number of users, and CPU load averages for 1, 5, and 15 minutes</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value">None used — raw output piped to <code>cut</code> and <code>sed</code></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">10:09 up 2 days, 3:42,
+2 users, load averages:
+1.23 4.56 7.89</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Showing system uptime and extracting load averages for CPU health check</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">who</div>
+    <div class="line-badge">Line 18</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Lists all users currently logged into the system with their login time and terminal</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value">None used — output piped to <code>wc -l</code> to count users</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">thatchaphon console May 14 08:00
+thatchaphon ttys001 May 14 09:00</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Counting number of currently logged-in users</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">wc</div>
+    <div class="line-badge">Lines 18, 103</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Word count utility — counts lines, words, or characters in input</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">-l</span> count lines only</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">2
+187</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Counting logged-in users (line 18) and total running processes (line 103)</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">ifconfig</div>
+    <div class="line-badge">Line 20</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Displays network interface configuration including IP addresses for all active network adapters</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">-u</span> show only active (up) interfaces</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">en0 192.168.1.10
+lo0 127.0.0.1</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Displaying IP address of each active network interface</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">awk</div>
+    <div class="line-badge">Lines 20, 59, 60, 89, 90, 102, 125</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Pattern scanning and text processing tool — processes input line by line and extracts or transforms specific fields</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">{print $N}</span> print field N <span class="flag">/pattern/</span> match lines by pattern</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">en0 192.168.1.10
+PhysMem 8192M</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Extracting IP addresses, RAM usage values, disk percentages, zombie status, and TCP counts</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">grep</div>
+    <div class="line-badge">Lines 22, 24, 59, 60, 102, 125</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Searches input for lines matching a pattern and prints or counts them</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">-c</span> count matching lines <span class="flag">-n</span> show line numbers</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">42
+0</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Counting users, finding PhysMem line from top, detecting zombie processes, counting TCP connections</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">sysctl</div>
+    <div class="line-badge">Lines 37, 40, 58</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Reads kernel parameters — used here to get CPU core count and total RAM size</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">-n</span> print value only (no key name)</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">8
+17179869184</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Getting logical CPU core count and total physical memory size in bytes</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">printf</div>
+    <div class="line-badge">Line 42</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Formats and prints output with precise control — here used to round a float to nearest integer</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">%.0f</span> format as float with 0 decimal places (rounds)</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">2</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Converting 1-minute load average float to integer for comparison with CPU core count</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">ps</div>
+    <div class="line-badge">Lines 52, 83, 102, 103</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Lists currently running processes with details like PID, CPU usage, memory usage, and status</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">-A</span> all processes <span class="flag">-r</span> sort by CPU <span class="flag">-c</span> command name only <span class="flag">-o</span> custom output columns <span class="flag">aux</span> all users verbose</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">  PID  %CPU COMMAND
+  891  23.4 Chrome
+  234   8.1 Python</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Top 5 CPU processes, top 5 memory processes, zombie detection, and total process count</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">top</div>
+    <div class="line-badge">Lines 59, 60</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Real-time process monitor — here used in non-interactive mode to get a single snapshot of memory usage</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">-l 1</span> run only 1 iteration (non-interactive snapshot)</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">PhysMem: 8192M used,
+4096M unused</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Getting used and free RAM values for memory health section</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">tr</div>
+    <div class="line-badge">Lines 59, 60</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Translates or deletes characters from input — here used to strip non-numeric characters</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">-c</span> complement (invert selection) <span class="flag">-d</span> delete matching characters</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">8192
+4096</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Stripping the "M" or "G" suffix from RAM values to get pure numbers for arithmetic</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">df</div>
+    <div class="line-badge">Lines 88, 89, 90</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Displays disk space usage for all mounted filesystems including total, used, available, and percentage</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">-h</span> human-readable sizes (KB, MB, GB)</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">Filesystem  Size  Used  Avail  Use%
+/dev/disk1  500G  320G   180G   64%</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Displaying disk usage table and finding the most used partition for disk health warning</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">sort</div>
+    <div class="line-badge">Lines 89, 90</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Sorts lines of text input numerically or alphabetically in ascending or descending order</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value"><span class="flag">-n</span> numeric sort <span class="flag">-r</span> reverse (descending) <span class="flag">-nr</span> numeric descending</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">64
+32
+12</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Finding the highest disk usage percentage to check against the 80% warning threshold</div>
+    </div>
+  </div>
+</div>
+
+<div class="cmd-card">
+  <div class="cmd-header">
+    <div class="cmd-name">netstat</div>
+    <div class="line-badge">Line 125</div>
+  </div>
+  <div class="cmd-body">
+    <div class="cmd-cell">
+      <div class="cell-label">What it does</div>
+      <div class="cell-value">Displays active network connections, routing tables, and interface statistics</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Key flags</div>
+      <div class="cell-value">None used — raw output piped to <code>awk</code> and <code>grep</code> to count TCP connections</div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Sample output</div>
+      <div class="cell-value"><div class="sample">tcp4  0  0  192.168.1.10.52341
+tcp4  0  0  192.168.1.10.52342</div></div>
+    </div>
+    <div class="cmd-cell">
+      <div class="cell-label">Used for</div>
+      <div class="cell-value">Counting active TCP connections and comparing against the 50-connection warning threshold</div>
+    </div>
+  </div>
+</div>
+
